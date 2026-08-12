@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard AI | Intelligent URL Security</title>
+
+    <meta
+        name="description"
+        content="AI-powered phishing URL detection using machine learning."
+    >
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+<body>
+
+<!-- Background effects -->
+<div class="background-grid"></div>
+<div class="glow glow-one"></div>
+<div class="glow glow-two"></div>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            <svg
+                viewBox="0 0 24 24"
+                width="26"
+                height="26"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+            >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+            </svg>
+        </div>
+
+        <div>
+            <span class="brand-name">PhishGuard</span>
+            <span class="brand-ai">AI</span>
+        </div>
+
+    </div>
+
+    <div class="nav-right">
+
+        <div class="api-status">
+            <span class="status-dot"></span>
+            AI Engine Online
+        </div>
+
+        <a
+            class="github-button"
+            href="#"
+            aria-label="GitHub repository"
+        >
+            GitHub
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     MAIN HERO
+========================= -->
+
+<main>
+
+    <section class="hero">
+
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            MACHINE LEARNING SECURITY ENGINE
+        </div>
+
+        <h1>
+            Detect phishing links
+            <span class="gradient-text">
+                before they detect you.
+            </span>
+        </h1>
+
+        <p class="hero-description">
+            PhishGuard AI analyzes URL structure using a robust
+            XGBoost machine-learning model to identify suspicious
+            and potentially malicious links in milliseconds.
+        </p>
+
+
+        <!-- URL ANALYSIS PANEL -->
+
+        <div class="scanner-card">
+
+            <div class="scanner-card-header">
+
+                <div>
+                    <p class="scanner-label">
+                        URL SECURITY SCANNER
+                    </p>
+
+                    <h2>
+                        Analyze a suspicious link
+                    </h2>
+                </div>
+
+                <div class="shield-mini">
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+
+            </div>
+
+
+            <div class="input-wrapper">
+
+                <div class="url-icon">
+                    ↗
+                </div>
+
+                <input
+                    id="urlInput"
+                    type="text"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="https://example.com/login"
+                >
+
+                <button
+                    id="analyzeButton"
+                    onclick="checkURL()"
+                >
+                    <span id="buttonText">
+                        Analyze URL
+                    </span>
+
+                    <span
+                        id="buttonLoader"
+                        class="button-loader hidden"
+                    ></span>
+                </button>
+
+            </div>
+
+
+            <div class="scanner-meta">
+
+                <span>
+                    ✓ No page content downloaded
+                </span>
+
+                <span>
+                    ✓ URL-only analysis
+                </span>
+
+                <span>
+                    ✓ ML powered
+                </span>
+
+            </div>
+
+
+            <!-- ERROR -->
+
+            <div
+                id="errorBox"
+                class="error-box hidden"
+            ></div>
+
+
+            <!-- RESULT -->
+
+            <div
+                id="result"
+                class="result-panel hidden"
+            >
+
+                <div class="result-top">
+
+                    <div class="result-status">
+
+                        <div
+                            id="resultIcon"
+                            class="result-icon"
+                        >
+                            ✓
+                        </div>
+
+                        <div>
+
+                            <p class="result-caption">
+                                SECURITY ANALYSIS
+                            </p>
+
+                            <h3 id="prediction">
+                                LEGITIMATE
+                            </h3>
+
+                            <p id="resultMessage">
+                                This URL appears safe.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="confidence-box">
+
+                        <span>
+                            Confidence
+                        </span>
+
+                        <strong id="confidence">
+                            97.21%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="analyzed-url">
+
+                    <span>Analyzed URL</span>
+
+                    <code id="analyzedUrl">
+                        https://google.com
+                    </code>
+
+                </div>
+
+
+                <!-- THREAT SCORE -->
+
+                <div class="risk-section">
+
+                    <div class="risk-header">
+
+                        <span>
+                            Phishing Risk
+                        </span>
+
+                        <strong id="riskValue">
+                            2.79%
+                        </strong>
+
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div
+                            id="riskBar"
+                            class="progress-bar"
+                        ></div>
+
+                    </div>
+
+                    <div class="risk-scale">
+                        <span>Low</span>
+                        <span>Moderate</span>
+                        <span>High</span>
+                    </div>
+
+                </div>
+
+
+                <!-- PROBABILITIES -->
+
+                <div class="probability-grid">
+
+                    <div class="probability-card">
+
+                        <div class="probability-title">
+                            <span class="indicator phishing-indicator"></span>
+                            Phishing
+                        </div>
+
+                        <strong id="phishingProb">
+                            2.79%
+                        </strong>
+
+                        <span class="probability-subtitle">
+                            Model probability
+                        </span>
+
+                    </div>
+
+
+                    <div class="probability-card">
+
+                        <div class="probability-title">
+                            <span class="indicator safe-indicator"></span>
+                            Legitimate
+                        </div>
+
+                        <strong id="legitimateProb">
+                            97.21%
+                        </strong>
+
+                        <span class="probability-subtitle">
+                            Model probability
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="recommendation"
+                    class="recommendation"
+                >
+                    <strong>Recommendation:</strong>
+                    This URL has a low phishing risk according to the model.
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TECHNOLOGY PILLS -->
+
+        <div class="technology-row">
+
+            <span>Powered by</span>
+
+            <div class="tech-pill">
+                XGBoost
+            </div>
+
+            <div class="tech-pill">
+                FastAPI
+            </div>
+
+            <div class="tech-pill">
+                Python
+            </div>
+
+            <div class="tech-pill">
+                SHAP
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FEATURES
+    ========================= -->
+
+    <section class="features-section">
+
+        <div class="section-heading">
+
+            <p>HOW IT WORKS</p>
+
+            <h2>
+                Intelligent protection.
+                <span>Instant analysis.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="features-grid">
+
+
+            <article class="feature-card">
+
+                <div class="feature-number">
+                    01
+                </div>
+
+                <div class="feature-icon">
+                    ⚡
+                </div>
+
+                <h3>
+                    Instant Detection
+                </h3>
+
+                <p>
+                    Analyze URL characteristics and receive
+                    a phishing-risk prediction in milliseconds.
+                </p>
+
+            </article>
+
+
+            <article class="feature-card">
+
+                <div class="feature-number">
+                    02
+                </div>
+
+                <div class="feature-icon">
+                    ◈
+                </div>
+
+                <h3>
+                    20 Security Signals
+                </h3>
+
+                <p>
+                    Examines structural indicators such as URL
+                    length, entropy, digits, hostname patterns,
+                    paths and suspicious keywords.
+                </p>
+
+            </article>
+
+
+            <article class="feature-card">
+
+                <div class="feature-number">
+                    03
+                </div>
+
+                <div class="feature-icon">
+                    ◎
+                </div>
+
+                <h3>
+                    Robust ML Model
+                </h3>
+
+                <p>
+                    Built using multi-source phishing and legitimate
+                    URL data to improve cross-dataset robustness.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         MODEL METRICS
+    ========================= -->
+
+    <section class="metrics-section">
+
+        <div class="metrics-intro">
+
+            <p class="section-eyebrow">
+                MODEL PERFORMANCE
+            </p>
+
+            <h2>
+                PhishGuard V2
+            </h2>
+
+            <p>
+                Evaluated on a sample-disjoint HTTPS holdout after
+                multi-source robustness improvements.
+            </p>
+
+        </div>
+
+
+        <div class="metrics-grid">
+
+            <div class="metric">
+                <strong>98.96%</strong>
+                <span>Accuracy</span>
+            </div>
+
+            <div class="metric">
+                <strong>99.59%</strong>
+                <span>Phishing Precision</span>
+            </div>
+
+            <div class="metric">
+                <strong>98.32%</strong>
+                <span>Phishing Recall</span>
+            </div>
+
+            <div class="metric">
+                <strong>98.95%</strong>
+                <span>Phishing F1</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         DISCLAIMER
+    ========================= -->
+
+    <section class="disclaimer">
+
+        <div class="disclaimer-icon">
+            i
+        </div>
+
+        <p>
+            <strong>Security notice:</strong>
+            PhishGuard AI provides machine-learning-based risk assessment
+            and should not be treated as a guarantee that a website is safe.
+            Avoid opening unknown or suspicious links.
+        </p>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <div>
+        <span class="footer-brand">
+            PhishGuard AI
+        </span>
+
+        <span>
+            Machine Learning Security Project
+        </span>
+    </div>
+
+    <span>
+        Built with Python · XGBoost · FastAPI
+    </span>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

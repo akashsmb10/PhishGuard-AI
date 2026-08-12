@@ -1,0 +1,6 @@
+{
+    "threshold": 0.7,
+    "phishing_label": 0,
+    "legitimate_label": 1,
+    "model_version": "PhishGuard-V2"
+}
