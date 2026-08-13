@@ -1,23 +1,9 @@
 # 🛡️ PhishGuard AI
 
-### Robust Machine Learning System for Phishing URL Detection
+### AI-Powered Phishing URL Detection with Real-World Robustness
 
 PhishGuard AI is an end-to-end machine learning system that detects phishing URLs using **URL-only structural features**, a tuned **XGBoost classifier**, **SHAP explainability**, **cross-dataset robustness testing**, and a production-style **FastAPI + web frontend**.
-
-The project was designed not only to achieve high classification performance, but also to investigate an important real-world ML problem:
-
-> **Does a model with excellent cross-validation performance actually generalize to URLs from different data sources?**
-
-The answer led to the development of **PhishGuard V2**, a more robust multi-source phishing detection model.
-
 ---
-## 🌐 Live Demo
-
-**Web Application:**  
-https://phishguard-ai-1-qej8.onrender.com
-
-**FastAPI Documentation:**  
-https://phishguard-ai-5j91.onrender.com/docs
 
 ## 🚀 Project Overview
 
