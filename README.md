@@ -11,6 +11,13 @@ The project was designed not only to achieve high classification performance, bu
 The answer led to the development of **PhishGuard V2**, a more robust multi-source phishing detection model.
 
 ---
+## 🌐 Live Demo
+
+**Web Application:**  
+https://phishguard-ai-1-qej8.onrender.com
+
+**FastAPI Documentation:**  
+https://phishguard-ai-5j91.onrender.com/docs
 
 ## 🚀 Project Overview
 
